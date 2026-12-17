@@ -19,6 +19,12 @@ type Common struct {
 	Status       *Status           `json:"status,omitempty"`
 }
 
+type Chassis struct {
+	Common
+
+	Devices []*Device `json:"devices,omitempty"`
+}
+
 // Device type is composed of various components
 type Device struct {
 	Common
@@ -56,6 +62,12 @@ func NewDevice() Device {
 		Drives:             []*Drive{},
 		StorageControllers: []*StorageController{},
 		Enclosures:         []*Enclosure{},
+	}
+}
+
+func NewChassis() Chassis {
+	return Chassis{
+		Devices: []*Device{},
 	}
 }
 
