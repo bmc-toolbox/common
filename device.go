@@ -91,6 +91,16 @@ type Status struct {
 // GPU component
 type GPU struct {
 	Common
+
+	ID                string `json:"id,omitempty"`
+	MaxSpeedMHz       *int   `json:"max_speed_mhz,omitempty"`
+	MinSpeedMHz       *int   `json:"min_speed_mhz,omitempty"`
+	OperatingSpeedMhz *int   `json:"operating_speed_mhz,omitempty"`
+	SpeedLimitMHz     *uint  `json:"speed_limit_mhz,omitempty"`
+	SpeedLocked       bool   `json:"speed_locked,omitempty"`
+	PartNumber        string `json:"part_number,omitempty"`
+
+	Memory []*Memory `json:"memory,omitempty"`
 }
 
 // Enclosure component
@@ -142,12 +152,15 @@ type BMC struct {
 type CPU struct {
 	Common
 
-	ID           string `json:"id,omitempty"`
-	Slot         string `json:"slot,omitempty"`
-	Architecture string `json:"architecture,omitempty"`
-	ClockSpeedHz int64  `json:"clock_speeed_hz,omitempty"`
-	Cores        int    `json:"cores,omitempty"`
-	Threads      int    `json:"threads,omitempty"`
+	ID             string `json:"id,omitempty"`
+	Slot           string `json:"slot,omitempty"`
+	Architecture   string `json:"architecture,omitempty"`
+	ClockSpeedHz   int64  `json:"clock_speeed_hz,omitempty"`
+	Cores          int    `json:"cores,omitempty"`
+	Threads        int    `json:"threads,omitempty"`
+	InstructionSet string `json:"instruction_set,omitempty"`
+	MaxSpeedMHz    int    `json:"max_speed_mhz,omitempty"`
+	MinSpeedMHz    int    `json:"min_speed_mhz,omitempty"`
 }
 
 // Memory component
@@ -156,11 +169,13 @@ type Memory struct {
 
 	ID           string `json:"id,omitempty"`
 	Slot         string `json:"slot,omitempty"`
+	DeviceType   string `json:"device_type,omitempty"`
 	Type         string `json:"type,omitempty"`
 	SizeBytes    int64  `json:"size_bytes,omitempty"`
 	FormFactor   string `json:"form_factor,omitempty"`
 	PartNumber   string `json:"part_number,omitempty"`
 	ClockSpeedHz int64  `json:"clock_speed_hz,omitempty"`
+	Location     string `json:"location,omitempty"`
 }
 
 // NIC component
